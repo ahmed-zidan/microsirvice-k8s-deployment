@@ -1,0 +1,6 @@
+@PlatformService.Api_HostAddress = http://localhost:5129
+
+GET {{PlatformService.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
