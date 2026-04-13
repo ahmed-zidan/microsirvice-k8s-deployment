@@ -19,7 +19,21 @@ namespace PlatformService.Api
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
-            builder.Services.AddDbContext<AppDbContext>(opt => opt.UseInMemoryDatabase("InMem"));
+            var webHostEnvironment = builder.Environment.EnvironmentName;
+            if (webHostEnvironment == "Production")
+            {
+                Console.WriteLine("--> Using SqlServer Db");
+                Console.WriteLine(builder.Configuration.GetConnectionString("PlatformConn") + "");
+                builder.Services.AddDbContext<AppDbContext>(opt =>
+                    opt.UseSqlServer(builder.Configuration.GetConnectionString("PlatformConn")));
+            }
+            else
+            {
+                Console.WriteLine("--> Using InMem Db");
+                builder.Services.AddDbContext<AppDbContext>(opt => opt.UseInMemoryDatabase("InMem"));
+            }
+            builder.Services
+            .AddDbContext<AppDbContext>(opt => opt.UseInMemoryDatabase("InMem"));
             builder.Services.AddScoped<IPlatformRepo, PlatformRepo>();
 
             builder.Services.AddAutoMapper(typeof(AppProfile));
@@ -41,7 +55,7 @@ namespace PlatformService.Api
 
             app.MapControllers();
 
-            PrebDb.PrebPopulate(app);
+            PrebDb.PrebPopulate(app, webHostEnvironment=="Production");
 
             app.Run();
         }

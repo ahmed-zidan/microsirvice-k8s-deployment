@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "cie/xDeO3Lc=",
+  "dgSpecHash": "dXaBF4iEtfo=",
   "success": true,
   "projectFilePath": "M:\\Zidan\\Microservice\\PlatformService\\PlatformService.Api\\PlatformService.Api.csproj",
   "expectedPackageFiles": [
@@ -25,6 +25,7 @@
     "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.entityframeworkcore.inmemory\\8.0.24\\microsoft.entityframeworkcore.inmemory.8.0.24.nupkg.sha512",
     "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.entityframeworkcore.relational\\8.0.24\\microsoft.entityframeworkcore.relational.8.0.24.nupkg.sha512",
     "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.entityframeworkcore.sqlserver\\8.0.24\\microsoft.entityframeworkcore.sqlserver.8.0.24.nupkg.sha512",
+    "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.entityframeworkcore.tools\\8.0.24\\microsoft.entityframeworkcore.tools.8.0.24.nupkg.sha512",
     "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.extensions.apidescription.server\\6.0.5\\microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
     "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.extensions.caching.abstractions\\8.0.0\\microsoft.extensions.caching.abstractions.8.0.0.nupkg.sha512",
     "C:\\Users\\alkhw\\.nuget\\packages\\microsoft.extensions.caching.memory\\8.0.1\\microsoft.extensions.caching.memory.8.0.1.nupkg.sha512",

@@ -30,3 +30,4 @@ M:\Zidan\Microservice\CommandService\obj\Debug\net8.0\refint\CommandService.dll
 M:\Zidan\Microservice\CommandService\obj\Debug\net8.0\CommandService.pdb
 M:\Zidan\Microservice\CommandService\obj\Debug\net8.0\CommandService.genruntimeconfig.cache
 M:\Zidan\Microservice\CommandService\obj\Debug\net8.0\ref\CommandService.dll
+M:\Zidan\Microservice\CommandService\obj\Debug\net8.0\CommandService.sourcelink.json

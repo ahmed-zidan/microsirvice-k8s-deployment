@@ -144,3 +144,5 @@ M:\Zidan\Microservice\PlatformService\PlatformService.Api\obj\Debug\net8.0\refin
 M:\Zidan\Microservice\PlatformService\PlatformService.Api\obj\Debug\net8.0\PlatformService.Api.pdb
 M:\Zidan\Microservice\PlatformService\PlatformService.Api\obj\Debug\net8.0\PlatformService.Api.genruntimeconfig.cache
 M:\Zidan\Microservice\PlatformService\PlatformService.Api\obj\Debug\net8.0\ref\PlatformService.Api.dll
+M:\Zidan\Microservice\PlatformService\PlatformService.Api\bin\Debug\net8.0\appsettings.Production.json
+M:\Zidan\Microservice\PlatformService\PlatformService.Api\obj\Debug\net8.0\PlatformService.Api.sourcelink.json

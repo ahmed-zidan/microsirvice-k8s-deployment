@@ -13,6 +13,7 @@
           "Microsoft.EntityFrameworkCore.Design": "8.0.24",
           "Microsoft.EntityFrameworkCore.InMemory": "8.0.24",
           "Microsoft.EntityFrameworkCore.SqlServer": "8.0.24",
+          "Microsoft.EntityFrameworkCore.Tools": "8.0.24",
           "Microsoft.VisualStudio.Azure.Containers.Tools.Targets": "1.20.1",
           "Swashbuckle.AspNetCore": "6.6.2"
         },
@@ -449,6 +450,11 @@
             "assemblyVersion": "8.0.24.0",
             "fileVersion": "8.0.2426.7202"
           }
+        }
+      },
+      "Microsoft.EntityFrameworkCore.Tools/8.0.24": {
+        "dependencies": {
+          "Microsoft.EntityFrameworkCore.Design": "8.0.24"
         }
       },
       "Microsoft.Extensions.ApiDescription.Server/6.0.5": {},
@@ -1129,6 +1135,13 @@
       "sha512": "sha512-Uqvf1QteVS3fgln+PvdLfNtejgZhPOVWl17h0k00ecX1UHIQMHSvJ5KrQ0zW+6LN2i/HpgZxgeroojk4thUP0g==",
       "path": "microsoft.entityframeworkcore.sqlserver/8.0.24",
       "hashPath": "microsoft.entityframeworkcore.sqlserver.8.0.24.nupkg.sha512"
+    },
+    "Microsoft.EntityFrameworkCore.Tools/8.0.24": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-QJriILl1zp7ANrDbUFQgaBvNI84BGKDF0qvCLpuihXrpBIBYrho18Wa8PcwFK4Ah7k1JeLF0ZBHaAT1tp6aNiA==",
+      "path": "microsoft.entityframeworkcore.tools/8.0.24",
+      "hashPath": "microsoft.entityframeworkcore.tools.8.0.24.nupkg.sha512"
     },
     "Microsoft.Extensions.ApiDescription.Server/6.0.5": {
       "type": "package",
