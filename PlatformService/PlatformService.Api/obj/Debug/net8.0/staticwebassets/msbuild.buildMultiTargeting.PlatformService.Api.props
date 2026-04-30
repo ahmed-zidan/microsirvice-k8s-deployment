@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\PlatformService.Api.props" />
-</Project>

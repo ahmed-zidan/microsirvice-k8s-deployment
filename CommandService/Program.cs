@@ -1,4 +1,7 @@
 
+using CommandService.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace CommandService
 {
     public class Program
@@ -10,6 +13,9 @@ namespace CommandService
             // Add services to the container.
 
             builder.Services.AddControllers();
+            builder.Services.AddAutoMapper(typeof(Program));
+            builder.Services.AddDbContext<AppDbContext>(opt => opt.UseInMemoryDatabase("InMem"));
+            builder.Services.AddScoped<ICommandRepo, CommandRepo>();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
