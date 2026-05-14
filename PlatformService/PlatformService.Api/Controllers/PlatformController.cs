@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using PlatformService.Api.AsyncDataServices;
 using PlatformService.Api.Data;
 using PlatformService.Api.Dtos;
 using PlatformService.Api.Models;
@@ -17,9 +18,13 @@ namespace PlatformService.Api.Controllers
         private readonly IPlatformRepo _platformRepo;
         private readonly IMapper _mapper;
         private readonly ICommandDataClient _commandDataClient;
+        private readonly IMessageBusClient _messageBusClient;
         public PlatformController( IPlatformRepo platformRepo,
-            IMapper mapper , ICommandDataClient commandDataClient) {
+            IMapper mapper ,
+            IMessageBusClient messageBusClient
+            , ICommandDataClient commandDataClient) {
             _platformRepo = platformRepo;
+            _messageBusClient = messageBusClient;
             _mapper = mapper;
             _commandDataClient = commandDataClient;
         }
@@ -48,9 +53,11 @@ namespace PlatformService.Api.Controllers
         {
             var platform = _mapper.Map<Platform>(dto);
             _platformRepo.CreatePlatform(platform);
-           await _platformRepo.SaveChanges();
+           var x = await _platformRepo.SaveChanges();
 
             var platformReadDto = _mapper.Map<PlatformReadDto>(platform);
+            
+            //send sync message
             try
             {
                 await _commandDataClient.SendPlatformToCommand(platformReadDto);
@@ -58,6 +65,18 @@ namespace PlatformService.Api.Controllers
             catch (Exception ex)
             {
                 Console.WriteLine($"--> Could not send synchronously: {ex.Message}");
+            }
+
+            //send async message
+            try
+            {
+                var platformPublishedDto = _mapper.Map<PlatformPublishedDto>(platformReadDto);
+                platformPublishedDto.Event = "Platform_Published";
+                await _messageBusClient.PublishNewPlatform(platformPublishedDto);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"--> Could not send asynchronously: {ex.Message}");
             }
             return Ok();
         }

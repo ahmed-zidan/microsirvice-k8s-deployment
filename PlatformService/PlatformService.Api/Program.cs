@@ -1,5 +1,6 @@
 
 using Microsoft.EntityFrameworkCore;
+using PlatformService.Api.AsyncDataServices;
 using PlatformService.Api.Data;
 using PlatformService.Api.Profiles;
 using PlatformService.Api.SyncDataServics.Http;
@@ -38,6 +39,7 @@ namespace PlatformService.Api
 
             builder.Services.AddAutoMapper(typeof(AppProfile));
             builder.Services.AddHttpClient<ICommandDataClient, HttpCommandDataClient>();
+            builder.Services.AddSingleton<IMessageBusClient, MessageBusClient>();
 
             var app = builder.Build();
 

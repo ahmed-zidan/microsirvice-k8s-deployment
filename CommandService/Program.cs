@@ -1,5 +1,7 @@
 
+using CommandService.AsyncDataServices;
 using CommandService.Data;
+using CommandService.EventProcessing;
 using Microsoft.EntityFrameworkCore;
 
 namespace CommandService
@@ -16,9 +18,12 @@ namespace CommandService
             builder.Services.AddAutoMapper(typeof(Program));
             builder.Services.AddDbContext<AppDbContext>(opt => opt.UseInMemoryDatabase("InMem"));
             builder.Services.AddScoped<ICommandRepo, CommandRepo>();
+            builder.Services.AddSingleton<IEventProcessor, EventProcessor>();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
+            builder.Services.AddHostedService<MessageBusSubscriber>();
 
             var app = builder.Build();
 
